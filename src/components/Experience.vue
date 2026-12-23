@@ -13,7 +13,7 @@ const typeLabel = (type) => (type === 'project' ? 'Projet' : 'Expérience pro')
         index="04"
         eyebrow="Parcours"
         title="Expérience"
-        description="Projets d'équipe, projet de soutenance et missions en freelance."
+        description="Projets d'équipe, expériences en entreprise et missions en freelance."
       />
 
       <ol class="timeline tw-relative tw-mt-10 tw-space-y-5 sm:tw-mt-12 md:tw-space-y-6">
