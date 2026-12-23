@@ -4,9 +4,9 @@
 export const profile = {
   firstName: 'Kolia',
   lastName: 'ANOH',
-  role: 'Développeur Web Front-end',
-  availability: "En recherche d'alternance",
-  bio: "Étudiant en développement web passionné par le numérique et les technologies innovantes. Je recherche une alternance pour renforcer mes compétences tout en contribuant à des projets concrets.",
+  role: 'Développement Web Front | Vibe Coding',
+  availability: "En recherche de stage | alternance",
+  bio: "Étudiant en développement web passionné par le numérique et les technologies innovantes. Je recherche un stage ou une alternance pour renforcer mes compétences tout en contribuant à des projets concrets.",
   location: 'Rennes, France',
   locationUrl: 'https://maps.google.com/?q=Rennes',
   phone: '+33765806915',
