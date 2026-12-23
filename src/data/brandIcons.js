@@ -8,6 +8,7 @@ import html5 from 'simple-icons/icons/html5.svg?raw'
 import javascript from 'simple-icons/icons/javascript.svg?raw'
 import laravel from 'simple-icons/icons/laravel.svg?raw'
 import mysql from 'simple-icons/icons/mysql.svg?raw'
+import nuxt from 'simple-icons/icons/nuxt.svg?raw'
 import openjdk from 'simple-icons/icons/openjdk.svg?raw'
 import photopea from 'simple-icons/icons/photopea.svg?raw'
 import php from 'simple-icons/icons/php.svg?raw'
@@ -28,6 +29,7 @@ export const brandIcons = Object.fromEntries(
     javascript,
     laravel,
     mysql,
+    nuxt,
     openjdk,
     photopea,
     php,

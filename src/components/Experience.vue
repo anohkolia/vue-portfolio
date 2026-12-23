@@ -1,8 +1,14 @@
 <script setup>
+import { computed } from 'vue'
 import SectionHeading from '@/components/SectionHeading.vue'
-import { experiences } from '@/data/portfolio'
+import { usePortfolio } from '@/composables/usePortfolio'
+import { useI18n } from '@/i18n'
 
-const typeLabel = (type) => (type === 'project' ? 'Projet' : 'Expérience pro')
+const { t } = useI18n()
+const content = usePortfolio()
+const experiences = computed(() => content.value.experiences)
+
+const typeLabel = (type) => (type === 'project' ? t('experience.typeProject') : t('experience.typeWork'))
 </script>
 
 <template>
@@ -11,9 +17,9 @@ const typeLabel = (type) => (type === 'project' ? 'Projet' : 'Expérience pro')
       <SectionHeading
         id="experience-title"
         index="04"
-        eyebrow="Parcours"
-        title="Expérience"
-        description="Projets d'équipe, expériences en entreprise et missions en freelance."
+        :eyebrow="t('experience.eyebrow')"
+        :title="t('experience.title')"
+        :description="t('experience.description')"
       />
 
       <ol class="timeline tw-relative tw-mt-10 tw-space-y-5 sm:tw-mt-12 md:tw-space-y-6">
@@ -67,7 +73,7 @@ const typeLabel = (type) => (type === 'project' ? 'Projet' : 'Expérience pro')
               </li>
             </ul>
 
-            <ul v-if="exp.technologies?.length" class="tw-mt-5 tw-flex tw-flex-wrap tw-gap-2" aria-label="Outils utilisés">
+            <ul v-if="exp.technologies?.length" class="tw-mt-5 tw-flex tw-flex-wrap tw-gap-2" :aria-label="t('experience.toolsLabel')">
               <li v-for="tech in exp.technologies" :key="tech" class="chip">{{ tech }}</li>
             </ul>
           </article>

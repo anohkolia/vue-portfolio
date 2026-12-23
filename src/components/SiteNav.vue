@@ -1,19 +1,25 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import LanguageToggle from '@/components/LanguageToggle.vue'
 import ProfileAvatar from '@/components/ProfileAvatar.vue'
 import SiteNavPanel from '@/components/SiteNavPanel.vue'
-import { navItems, profile } from '@/data/portfolio'
+import { usePortfolio } from '@/composables/usePortfolio'
 import { useModalLayer } from '@/composables/useModalLayer'
 import { useScrollState } from '@/composables/useScrollState'
+import { useI18n } from '@/i18n'
 
 const route = useRoute()
 const router = useRouter()
 const { y, progress } = useScrollState()
+const { t } = useI18n()
+const content = usePortfolio()
+const navItems = computed(() => content.value.navItems)
+const profile = computed(() => content.value.profile)
 
 const isHome = computed(() => route.name === 'home')
 const isMenuOpen = ref(false)
-const activeSection = ref(navItems[0].id)
+const activeSection = ref(content.value.navItems[0].id)
 const currentSection = computed(() => (isHome.value ? activeSection.value : null))
 const drawer = ref(null)
 
@@ -45,14 +51,14 @@ const updateActiveSection = () => {
   if (!isHome.value) return
   const threshold = window.innerHeight * 0.4
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
-  let current = navItems[0].id
+  let current = navItems.value[0].id
 
-  for (const item of navItems) {
+  for (const item of navItems.value) {
     const section = document.getElementById(item.id)
     if (section && section.getBoundingClientRect().top <= threshold) current = item.id
   }
 
-  activeSection.value = atBottom ? navItems[navItems.length - 1].id : current
+  activeSection.value = atBottom ? navItems.value[navItems.value.length - 1].id : current
 }
 
 // Barre supérieure (mobile) : s'efface quand on descend, réapparaît dès qu'on remonte
@@ -89,7 +95,7 @@ onUnmounted(() => {
     href="#contenu"
     class="tw-sr-only focus:tw-not-sr-only focus:tw-fixed focus:tw-left-4 focus:tw-top-4 focus:tw-z-[80] focus:tw-rounded-lg focus:tw-bg-emerald-300 focus:tw-px-4 focus:tw-py-2 focus:tw-font-semibold focus:tw-text-slate-950"
   >
-    Aller au contenu
+    {{ t('nav.skipToContent') }}
   </a>
 
   <!-- Mobile & tablette : barre supérieure -->
@@ -108,16 +114,20 @@ onUnmounted(() => {
         </span>
       </a>
 
-      <button
-        type="button"
-        class="icon-btn"
-        aria-controls="mobile-menu"
-        :aria-expanded="isMenuOpen"
-        aria-label="Ouvrir le menu"
-        @click="isMenuOpen = true"
-      >
-        <i class="bi bi-list tw-text-2xl" aria-hidden="true"></i>
-      </button>
+      <div class="tw-flex tw-flex-shrink-0 tw-items-center tw-gap-2">
+        <LanguageToggle />
+
+        <button
+          type="button"
+          class="icon-btn"
+          aria-controls="mobile-menu"
+          :aria-expanded="isMenuOpen"
+          :aria-label="t('nav.openMenu')"
+          @click="isMenuOpen = true"
+        >
+          <i class="bi bi-list tw-text-2xl" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Progression de lecture -->
@@ -151,7 +161,7 @@ onUnmounted(() => {
         class="tw-fixed tw-inset-0 tw-z-[70] lg:tw-hidden"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu de navigation"
+        :aria-label="t('nav.menuLabel')"
       >
         <div class="tw-absolute tw-inset-0 tw-bg-slate-950/70 tw-backdrop-blur-sm" @click="closeMenu"></div>
 
@@ -161,7 +171,7 @@ onUnmounted(() => {
         >
           <SiteNavPanel :active-section="currentSection" :href-for="hrefFor" @navigate="onNavigate">
             <template #action>
-              <button type="button" class="icon-btn" aria-label="Fermer le menu" @click="closeMenu">
+              <button type="button" class="icon-btn" :aria-label="t('nav.closeMenu')" @click="closeMenu">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
             </template>

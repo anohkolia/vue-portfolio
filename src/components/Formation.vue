@@ -1,6 +1,12 @@
 <script setup>
+import { computed } from 'vue'
 import SectionHeading from '@/components/SectionHeading.vue'
-import { formations } from '@/data/portfolio'
+import { usePortfolio } from '@/composables/usePortfolio'
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
+const content = usePortfolio()
+const formations = computed(() => content.value.formations)
 </script>
 
 <template>
@@ -9,9 +15,9 @@ import { formations } from '@/data/portfolio'
       <SectionHeading
         id="formation-title"
         index="05"
-        eyebrow="Diplômes"
-        title="Formation"
-        description="Un parcours en informatique entre la Côte d'Ivoire et la France."
+        :eyebrow="t('education.eyebrow')"
+        :title="t('education.title')"
+        :description="t('education.description')"
       />
 
       <ol class="tw-mt-10 tw-grid tw-gap-4 sm:tw-mt-12 md:tw-grid-cols-2 lg:tw-gap-5">

@@ -1,7 +1,14 @@
 <script setup>
+import { computed } from 'vue'
 import BrandIcon from '@/components/BrandIcon.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
-import { skillCategories, softSkills } from '@/data/portfolio'
+import { usePortfolio } from '@/composables/usePortfolio'
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
+const content = usePortfolio()
+const skillCategories = computed(() => content.value.skillCategories)
+const softSkills = computed(() => content.value.softSkills)
 </script>
 
 <template>
@@ -10,9 +17,9 @@ import { skillCategories, softSkills } from '@/data/portfolio'
       <SectionHeading
         id="skill-title"
         index="02"
-        eyebrow="Compétences"
-        title="Ma boîte à outils"
-        description="Les langages, frameworks et outils que j'utilise pour concevoir des interfaces modernes et des applications web."
+        :eyebrow="t('skills.eyebrow')"
+        :title="t('skills.title')"
+        :description="t('skills.description')"
       />
 
       <div class="tw-mt-10 tw-grid tw-gap-4 md:tw-grid-cols-2 lg:tw-gap-5">
@@ -29,7 +36,7 @@ import { skillCategories, softSkills } from '@/data/portfolio'
               </span>
               <h3 class="tw-text-lg tw-font-semibold">{{ category.title }}</h3>
             </div>
-            <span class="tw-text-xs tw-text-slate-500">{{ category.skills.length }} compétences</span>
+            <span class="tw-text-xs tw-text-slate-500">{{ t('skills.count', { count: category.skills.length }) }}</span>
           </header>
 
           <ul class="tw-mt-5 tw-grid tw-grid-cols-2 tw-gap-2 sm:tw-gap-2.5">
@@ -59,7 +66,7 @@ import { skillCategories, softSkills } from '@/data/portfolio'
           <span class="icon-tile tw-h-10 tw-w-10 tw-text-lg">
             <i class="bi bi-person-heart" aria-hidden="true"></i>
           </span>
-          Savoir-être
+          {{ t('skills.soft') }}
         </h3>
         <ul class="tw-flex tw-flex-wrap tw-gap-2">
           <li v-for="skill in softSkills" :key="skill.name" class="chip tw-py-1.5 tw-text-sm">

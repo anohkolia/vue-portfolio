@@ -1,15 +1,27 @@
 <script setup>
+import { computed } from 'vue'
 import profilePhoto from '@/assets/profile.png?w=720&format=webp&quality=82'
 import BrandIcon from '@/components/BrandIcon.vue'
+import { usePortfolio } from '@/composables/usePortfolio'
 import { designCount } from '@/data/designs'
-import { profile, projectsWeb, skillCategories, socials } from '@/data/portfolio'
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
+const content = usePortfolio()
+const profile = computed(() => content.value.profile)
+const projectsWeb = computed(() => content.value.projectsWeb)
+const skillCategories = computed(() => content.value.skillCategories)
+const socials = computed(() => content.value.socials)
 
 // Chiffres calculés à partir du contenu : ils restent toujours à jour.
-const stats = [
-  { value: projectsWeb.length, label: 'Projets web en ligne' },
-  { value: designCount, label: 'Créations graphiques' },
-  { value: skillCategories.reduce((total, category) => total + category.skills.length, 0), label: 'Technologies & outils' },
-]
+const stats = computed(() => [
+  { value: projectsWeb.value.length, label: t('about.stats.projects') },
+  { value: designCount, label: t('about.stats.designs') },
+  {
+    value: skillCategories.value.reduce((total, category) => total + category.skills.length, 0),
+    label: t('about.stats.tools'),
+  },
+])
 </script>
 
 <template>
@@ -47,12 +59,12 @@ const stats = [
 
         <div v-reveal="260" class="tw-mt-8 tw-flex tw-flex-col tw-gap-3 xs:tw-flex-row">
           <a href="#project" class="btn btn-primary tw-px-6">
-            Voir mes projets
+            {{ t('about.seeProjects') }}
             <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
           </a>
           <a href="#contact" class="btn btn-ghost tw-px-6">
             <i class="bi bi-chat-dots" aria-hidden="true"></i>
-            Me contacter
+            {{ t('about.contactMe') }}
           </a>
         </div>
 
@@ -67,14 +79,14 @@ const stats = [
             {{ profile.location }}
           </a>
           <span class="tw-hidden tw-h-5 tw-w-px tw-bg-white/10 xs:tw-block" aria-hidden="true"></span>
-          <ul class="tw-flex tw-items-center tw-gap-2" aria-label="Réseaux sociaux">
+          <ul class="tw-flex tw-items-center tw-gap-2" :aria-label="t('nav.socialsLabel')">
             <li v-for="social in socials" :key="social.name">
               <a
                 :href="social.url"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="icon-btn tw-h-10 tw-w-10"
-                :aria-label="`${social.name} (nouvel onglet)`"
+                :aria-label="`${social.name} (${t('common.newTab')})`"
               >
                 <i :class="social.icon" aria-hidden="true"></i>
               </a>
@@ -93,7 +105,7 @@ const stats = [
           <div class="tw-relative tw-rounded-[1.75rem] tw-bg-gradient-to-br tw-from-emerald-300/80 tw-via-white/10 tw-to-cyan-300/80 tw-p-[2px] lg:tw-rounded-[2rem]">
             <img
               :src="profilePhoto"
-              alt="Portrait de Kolia ANOH"
+              :alt="t('about.portraitAlt')"
               width="387"
               height="426"
               fetchpriority="high"
@@ -108,7 +120,7 @@ const stats = [
           </div>
           <div class="floating-chip floating-chip--late tw-bottom-10 tw-right-0 tw-translate-x-3">
             <i class="bi bi-geo-alt-fill tw-text-cyan-300" aria-hidden="true"></i>
-            Basé à Rennes
+            {{ t('about.basedIn') }}
           </div>
         </div>
       </div>

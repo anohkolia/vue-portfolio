@@ -1,8 +1,10 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useScrollState } from '@/composables/useScrollState'
+import { useI18n } from '@/i18n'
 
 const { y, progress } = useScrollState()
+const { t } = useI18n()
 
 // Le bouton s'efface quand une zone marquée `data-fab-avoid` (ex. bouton d'envoi
 // du formulaire) est à l'écran, pour ne jamais la recouvrir.
@@ -41,7 +43,7 @@ const backToTop = () => {
       v-show="visible"
       type="button"
       class="back-to-top tw-group tw-fixed tw-right-4 tw-z-40 tw-inline-flex tw-h-12 tw-w-12 tw-items-center tw-justify-center tw-rounded-full tw-bg-slate-900/90 tw-text-emerald-200 tw-shadow-lg tw-shadow-black/40 tw-backdrop-blur tw-transition hover:tw-bg-slate-800 hover:tw-text-white sm:tw-right-6"
-      aria-label="Retour en haut de la page"
+      :aria-label="t('common.backToTop')"
       @click="backToTop"
     >
       <svg class="tw-absolute tw-inset-0 tw--rotate-90" viewBox="0 0 48 48" aria-hidden="true">

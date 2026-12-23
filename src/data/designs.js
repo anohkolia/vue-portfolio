@@ -19,40 +19,77 @@ const image = (file, alt) => {
   return { id: file, alt, thumb: thumbs[key], full: fulls[key] }
 }
 
-const numbered = (prefix, count, label) =>
-  Array.from({ length: count }, (_, i) => image(`${prefix}-${i + 1}`, `${label} ${i + 1}`))
-
-export const designCategories = [
-  {
-    id: 'logo',
-    title: 'Logos',
-    icon: 'bi bi-pentagon-fill',
-    color: '#A78BFA',
-    images: [
-      image('logo-0', 'Logo CC'),
-      image('logo-1', 'Logo Ivice SARL'),
-      image('logo-2', 'Logo EASI'),
-      image('logo-3', 'Logo CAB Services'),
-      image('logo-4', "Logo Trésor d'Estrella"),
-      image('logo-5', 'Logo Cosméthique'),
-      image('logo-6', 'Logo CAB Services — variante'),
-      image('logo-7', 'Logo La Tata'),
+const designCopy = {
+  fr: {
+    categories: {
+      logo: 'Logos',
+      flyer: 'Flyers',
+      etiquette: 'Étiquettes produit',
+    },
+    logoAlt: [
+      'Logo CC',
+      'Logo Ivice SARL',
+      'Logo EASI',
+      'Logo CAB Services',
+      "Logo Trésor d'Estrella",
+      'Logo Cosméthique',
+      'Logo CAB Services — variante',
+      'Logo La Tata',
     ],
+    flyerAlt: (i) => `Flyer ${i}`,
+    labelAlt: (i) => `Étiquette produit ${i}`,
   },
-  {
-    id: 'flyer',
-    title: 'Flyers',
-    icon: 'bi bi-file-earmark-richtext-fill',
-    color: '#4ADE80',
-    images: numbered('flyer', 14, 'Flyer'),
+  en: {
+    categories: {
+      logo: 'Logos',
+      flyer: 'Flyers',
+      etiquette: 'Product labels',
+    },
+    logoAlt: [
+      'CC logo',
+      'Ivice SARL logo',
+      'EASI logo',
+      'CAB Services logo',
+      "Trésor d'Estrella logo",
+      'Cosméthique logo',
+      'CAB Services logo — variant',
+      'La Tata logo',
+    ],
+    flyerAlt: (i) => `Flyer ${i}`,
+    labelAlt: (i) => `Product label ${i}`,
   },
-  {
-    id: 'etiquette',
-    title: 'Étiquettes produit',
-    icon: 'bi bi-tag-fill',
-    color: '#FBBF24',
-    images: numbered('etiquette', 2, 'Étiquette produit'),
-  },
-]
+}
 
-export const designCount = designCategories.reduce((total, category) => total + category.images.length, 0)
+const buildDesignCategories = (locale) => {
+  const copy = designCopy[locale] ?? designCopy.fr
+  return [
+    {
+      id: 'logo',
+      title: copy.categories.logo,
+      icon: 'bi bi-pentagon-fill',
+      color: '#A78BFA',
+      images: copy.logoAlt.map((alt, i) => image(`logo-${i}`, alt)),
+    },
+    {
+      id: 'flyer',
+      title: copy.categories.flyer,
+      icon: 'bi bi-file-earmark-richtext-fill',
+      color: '#4ADE80',
+      images: Array.from({ length: 14 }, (_, i) => image(`flyer-${i + 1}`, copy.flyerAlt(i + 1))),
+    },
+    {
+      id: 'etiquette',
+      title: copy.categories.etiquette,
+      icon: 'bi bi-tag-fill',
+      color: '#FBBF24',
+      images: Array.from({ length: 2 }, (_, i) => image(`etiquette-${i + 1}`, copy.labelAlt(i + 1))),
+    },
+  ]
+}
+
+export const designsByLocale = {
+  fr: buildDesignCategories('fr'),
+  en: buildDesignCategories('en'),
+}
+
+export const designCount = designsByLocale.fr.reduce((total, category) => total + category.images.length, 0)
