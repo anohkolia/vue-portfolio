@@ -29,7 +29,7 @@ import { skillCategories, softSkills } from '@/data/portfolio'
               </span>
               <h3 class="tw-text-lg tw-font-semibold">{{ category.title }}</h3>
             </div>
-            <span class="tw-text-xs tw-text-slate-500">{{ category.skills.length }} outils</span>
+            <span class="tw-text-xs tw-text-slate-500">{{ category.skills.length }} compétences</span>
           </header>
 
           <ul class="tw-mt-5 tw-grid tw-grid-cols-2 tw-gap-2 sm:tw-gap-2.5">

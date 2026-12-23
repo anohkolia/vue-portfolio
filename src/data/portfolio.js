@@ -66,6 +66,19 @@ export const skillCategories = [
     ],
   },
   {
+    title: 'Compétences professionnelles',
+    icon: 'bi bi-briefcase-fill',
+    skills: [
+      { name: 'Gestion des flux et des stocks', icon: 'bi bi-box-seam-fill', color: '#F59E0B', desc: 'Réception, contrôle des marchandises' },
+      { name: 'Respect des normes', icon: 'bi bi-shield-check', color: '#34D399', desc: "Hygiène, propreté et sécurité en milieu agroalimentaire et restauration" },
+      { name: 'Organisation et gestion du temps', icon: 'bi bi-clock-history', color: '#60A5FA', desc: 'Priorités et planification' },
+      { name: 'Respect des délais de livraison', icon: 'bi bi-truck', color: '#F472B6', desc: 'Ponctualité et fiabilité' },
+      { name: 'Accueil client et vente', icon: 'bi bi-people-fill', color: '#A78BFA', desc: 'Aisance relationnelle et conseil' },
+      { name: 'Polyvalence et adaptabilité', icon: 'bi bi-arrow-repeat', color: '#22D3EE', desc: 'Évoluer dans des secteurs variés' },
+      { name: 'Conduite de véhicule léger (VL)', icon: 'bi bi-car-front-fill', color: '#FB7185', desc: 'En milieu urbain et rural' },
+    ],
+  },
+  {
     title: 'Design & graphisme',
     icon: 'bi bi-palette',
     skills: [
@@ -114,6 +127,33 @@ export const projectsWeb = [
 export const experiences = [
   {
     id: 1,
+    title: 'Opérateur réception',
+    company: 'SODÉBO EtS SOFRESH, Montaigu-Vendée',
+    content: [
+      'Réception de produits semi-finis ou finis et de matières premières',
+      'Décartonage des produits et matières réceptionnés',
+      'Conduite de chariot élévateur porté — CACES 1 & 3',
+      'Stockage et manutention des produits et matières',
+    ],
+    technologies: ['CACES 1 & 3'],
+    date: 'Avril — juin 2026',
+    type: 'work',
+  },
+  {
+    id: 2,
+    title: 'Employé polyvalent — Vente — Restauration',
+    company: 'Boulangerie Augustin, Cesson Les Longs Champs',
+    content: [
+      'Gestion de la boutique et vente des articles en rayon, accueil de la clientèle',
+      'Prise et préparation de commandes, livraison',
+      'Inventaire des articles en stock',
+      "Tenue de la boutique et maintien de la propreté de l'espace commercial",
+    ],
+    date: 'Août 2024 — avril 2026',
+    type: 'work',
+  },
+  {
+    id: 3,
     title: 'Projet agile (en équipe)',
     company: 'Université de Rennes',
     content:
@@ -123,7 +163,7 @@ export const experiences = [
     type: 'project',
   },
   {
-    id: 2,
+    id: 4,
     title: 'Projet de soutenance de licence',
     company: "Université Virtuelle de Côte d'Ivoire",
     content: "Conception et développement d'un portail de gestion d'une communauté.",
@@ -132,7 +172,7 @@ export const experiences = [
     type: 'project',
   },
   {
-    id: 3,
+    id: 5,
     title: 'Freelance',
     company: 'Indépendant',
     content: [
