@@ -1,6 +1,9 @@
 <script setup>
+import { computed } from 'vue'
+import LanguageToggle from '@/components/LanguageToggle.vue'
 import ProfileAvatar from '@/components/ProfileAvatar.vue'
-import { navItems, profile, socials } from '@/data/portfolio'
+import { usePortfolio } from '@/composables/usePortfolio'
+import { useI18n } from '@/i18n'
 
 // Contenu de la navigation, partagé par la barre latérale (bureau) et le tiroir (mobile).
 // La mise en page dépend de la largeur disponible (container queries) :
@@ -13,6 +16,12 @@ defineProps({
 })
 
 const emit = defineEmits(['navigate'])
+
+const { t } = useI18n()
+const content = usePortfolio()
+const navItems = computed(() => content.value.navItems)
+const profile = computed(() => content.value.profile)
+const socials = computed(() => content.value.socials)
 </script>
 
 <template>
@@ -29,7 +38,7 @@ const emit = defineEmits(['navigate'])
         <slot name="action" />
       </div>
 
-      <nav class="panel-nav" aria-label="Navigation principale">
+      <nav class="panel-nav" :aria-label="t('nav.mainLabel')">
         <ul>
           <li v-for="(item, index) in navItems" :key="item.id" class="nav-item" :style="{ '--i': index }">
             <a
@@ -56,15 +65,16 @@ const emit = defineEmits(['navigate'])
           {{ profile.availability }}
         </p>
         <a :href="hrefFor('contact')" class="btn btn-primary panel-cta" @click="emit('navigate', $event, 'contact')">
-          Me contacter
+          {{ t('nav.contactCta') }}
           <i class="bi bi-arrow-right" aria-hidden="true"></i>
         </a>
-        <ul class="socials" aria-label="Réseaux sociaux">
+        <LanguageToggle block />
+        <ul class="socials" :aria-label="t('nav.socialsLabel')">
           <li v-for="social in socials" :key="social.name">
             <a :href="social.url" target="_blank" rel="noopener noreferrer" class="social-link">
               <i :class="social.icon" aria-hidden="true"></i>
               <span class="social-label">{{ social.name }}</span>
-              <span class="visually-hidden">(nouvel onglet)</span>
+              <span class="visually-hidden">({{ t('common.newTab') }})</span>
             </a>
           </li>
         </ul>
@@ -86,7 +96,7 @@ const emit = defineEmits(['navigate'])
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 1.25rem 0.5rem;
+  padding: 1rem 0.5rem;
   scrollbar-width: none;
 }
 

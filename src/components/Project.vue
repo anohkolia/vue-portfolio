@@ -1,8 +1,13 @@
 <script setup>
+import { computed } from 'vue'
 import DesignGallery from '@/components/DesignGallery.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
-import { projectsWeb } from '@/data/portfolio'
+import { usePortfolio } from '@/composables/usePortfolio'
+import { useI18n } from '@/i18n'
 
+const { t } = useI18n()
+const content = usePortfolio()
+const projectsWeb = computed(() => content.value.projectsWeb)
 const hostname = (url) => new URL(url).hostname
 </script>
 
@@ -12,9 +17,9 @@ const hostname = (url) => new URL(url).hostname
       <SectionHeading
         id="project-title"
         index="03"
-        eyebrow="Projets"
-        title="Projets web"
-        description="Des applications conçues de A à Z, de l'interface à la mise en ligne."
+        :eyebrow="t('projects.eyebrow')"
+        :title="t('projects.title')"
+        :description="t('projects.description')"
       />
 
       <div class="tw-mt-10 tw-grid tw-gap-5 md:tw-grid-cols-2 lg:tw-gap-6">
@@ -43,7 +48,7 @@ const hostname = (url) => new URL(url).hostname
               <img
                 v-if="project.image"
                 :src="project.image"
-                :alt="`Aperçu de ${project.title}`"
+                :alt="t('projects.previewAlt', { title: project.title })"
                 loading="lazy"
                 decoding="async"
                 class="tw-h-full tw-w-full tw-object-cover tw-object-top tw-transition tw-duration-500 group-hover:tw-scale-[1.03]"
@@ -71,7 +76,7 @@ const hostname = (url) => new URL(url).hostname
               </li>
             </ul>
 
-            <ul class="tw-mt-5 tw-flex tw-flex-wrap tw-gap-2" aria-label="Technologies utilisées">
+            <ul class="tw-mt-5 tw-flex tw-flex-wrap tw-gap-2" :aria-label="t('projects.techLabel')">
               <li v-for="tech in project.technologies" :key="tech" class="chip">{{ tech }}</li>
             </ul>
 
@@ -82,9 +87,9 @@ const hostname = (url) => new URL(url).hostname
                 rel="noopener noreferrer"
                 class="btn btn-ghost project-link tw-w-full sm:tw-w-auto"
               >
-                Voir le projet
+                {{ t('projects.view') }}
                 <i class="bi bi-arrow-up-right tw-transition group-hover:tw-translate-x-0.5 group-hover:tw--translate-y-0.5" aria-hidden="true"></i>
-                <span class="tw-sr-only">{{ project.title }} (nouvel onglet)</span>
+                <span class="tw-sr-only">{{ project.title }} ({{ t('common.newTab') }})</span>
               </a>
             </div>
           </div>

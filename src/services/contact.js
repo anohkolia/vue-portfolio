@@ -16,18 +16,18 @@ export const isEmailServiceConfigured = Object.values(config).every(Boolean)
  * Les variables couvrent le modèle « Contact Us » par défaut d'EmailJS
  * ({{name}}, {{email}}, {{title}}, {{message}}, {{time}}) ainsi que des alias usuels.
  */
-export const sendContactMessage = ({ name, email, phone, subject, message }) =>
+export const sendContactMessage = ({ name, email, phone, subject, message }, locale = 'fr') =>
   emailjs.send(
     config.serviceId,
     config.templateId,
     {
       name,
       email,
-      phone: phone || 'Non renseigné',
+      phone: phone || (locale === 'en' ? 'Not provided' : 'Non renseigné'),
       title: subject,
       subject,
       message,
-      time: new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }),
+      time: new Date().toLocaleString(locale === 'en' ? 'en-US' : 'fr-FR', { dateStyle: 'long', timeStyle: 'short' }),
       from_name: name,
       reply_to: email,
     },
@@ -39,9 +39,12 @@ export const sendContactMessage = ({ name, email, phone, subject, message }) =>
   )
 
 // Lien mailto pré-rempli : solution de repli si EmailJS n'est pas configuré ou échoue.
-export const buildMailtoLink = (to, { name, email, phone, subject, message }) => {
-  const lines = [`Nom : ${name}`, `E-mail : ${email}`]
-  if (phone) lines.push(`Téléphone : ${phone}`)
+export const buildMailtoLink = (to, { name, email, phone, subject, message }, locale = 'fr') => {
+  const labels = locale === 'en'
+    ? { name: 'Name', email: 'Email', phone: 'Phone' }
+    : { name: 'Nom', email: 'E-mail', phone: 'Téléphone' }
+  const lines = [`${labels.name} : ${name}`, `${labels.email} : ${email}`]
+  if (phone) lines.push(`${labels.phone} : ${phone}`)
   lines.push('', message)
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`
 }

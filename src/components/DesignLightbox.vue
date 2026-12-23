@@ -1,6 +1,9 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { useModalLayer } from '@/composables/useModalLayer'
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
 
 const props = defineProps({
   images: { type: Array, default: () => [] },
@@ -92,7 +95,7 @@ const onTouchEnd = (event) => {
         class="lightbox tw-fixed tw-inset-0 tw-z-[80] tw-flex tw-flex-col tw-bg-slate-950/95 tw-backdrop-blur-md"
         role="dialog"
         aria-modal="true"
-        :aria-label="`Album ${title}`"
+        :aria-label="t('design.lightboxAlbum', { title })"
       >
         <!-- Barre supérieure -->
         <div class="tw-flex tw-items-center tw-justify-between tw-gap-4 tw-px-4 tw-py-3 sm:tw-px-6">
@@ -102,7 +105,7 @@ const onTouchEnd = (event) => {
               <span class="tw-font-semibold tw-text-emerald-300">{{ index + 1 }}</span> / {{ total }} · {{ current.alt }}
             </p>
           </div>
-          <button ref="closeButton" type="button" class="icon-btn" aria-label="Fermer la visionneuse" @click="close">
+          <button ref="closeButton" type="button" class="icon-btn" :aria-label="t('design.closeViewer')" @click="close">
             <i class="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </div>
@@ -135,7 +138,7 @@ const onTouchEnd = (event) => {
             <button
               type="button"
               class="nav-button tw-left-2 sm:tw-left-5"
-              aria-label="Visuel précédent"
+              :aria-label="t('design.previous')"
               @click="previous"
             >
               <i class="bi bi-chevron-left" aria-hidden="true"></i>
@@ -143,7 +146,7 @@ const onTouchEnd = (event) => {
             <button
               type="button"
               class="nav-button tw-right-2 sm:tw-right-5"
-              aria-label="Visuel suivant"
+              :aria-label="t('design.next')"
               @click="next"
             >
               <i class="bi bi-chevron-right" aria-hidden="true"></i>
@@ -153,14 +156,14 @@ const onTouchEnd = (event) => {
 
         <!-- Commandes mobiles : sous l'image, à portée de pouce -->
         <div v-if="hasMany" class="tw-flex tw-items-center tw-justify-between tw-gap-3 tw-px-4 tw-pt-3 sm:tw-hidden">
-          <button type="button" class="icon-btn tw-h-12 tw-w-12 tw-rounded-full" aria-label="Visuel précédent" @click="previous">
+          <button type="button" class="icon-btn tw-h-12 tw-w-12 tw-rounded-full" :aria-label="t('design.previous')" @click="previous">
             <i class="bi bi-chevron-left" aria-hidden="true"></i>
           </button>
           <p class="tw-flex tw-items-center tw-gap-2 tw-text-xs tw-text-slate-500">
             <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-            Glissez pour naviguer
+            {{ t('design.swipeHint') }}
           </p>
-          <button type="button" class="icon-btn tw-h-12 tw-w-12 tw-rounded-full" aria-label="Visuel suivant" @click="next">
+          <button type="button" class="icon-btn tw-h-12 tw-w-12 tw-rounded-full" :aria-label="t('design.next')" @click="next">
             <i class="bi bi-chevron-right" aria-hidden="true"></i>
           </button>
         </div>
@@ -173,7 +176,7 @@ const onTouchEnd = (event) => {
                 type="button"
                 class="tw-block tw-h-14 tw-w-14 tw-overflow-hidden tw-rounded-lg tw-border-2 tw-transition sm:tw-h-16 sm:tw-w-16"
                 :class="i === index ? 'tw-border-emerald-300 tw-opacity-100' : 'tw-border-transparent tw-opacity-50 hover:tw-opacity-90'"
-                :aria-label="`Afficher : ${image.alt}`"
+                :aria-label="t('design.showImage', { alt: image.alt })"
                 :aria-current="i === index ? 'true' : undefined"
                 @click="go(i)"
               >

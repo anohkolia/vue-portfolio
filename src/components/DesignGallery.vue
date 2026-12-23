@@ -1,12 +1,19 @@
 <script setup>
 import { computed, ref } from 'vue'
 import DesignLightbox from '@/components/DesignLightbox.vue'
-import { designCategories, designCount } from '@/data/designs'
+import { designsByLocale } from '@/data/designs'
+import { useI18n } from '@/i18n'
+
+const { locale, t } = useI18n()
 
 const activeCategoryId = ref(null)
 const activeIndex = ref(null)
 
-const activeCategory = computed(() => designCategories.find((category) => category.id === activeCategoryId.value))
+const designCategories = computed(() => designsByLocale[locale.value] ?? designsByLocale.fr)
+const designCount = computed(() =>
+  designCategories.value.reduce((total, category) => total + category.images.length, 0),
+)
+const activeCategory = computed(() => designCategories.value.find((category) => category.id === activeCategoryId.value))
 
 const openAlbum = (category) => {
   activeCategoryId.value = category.id
@@ -22,13 +29,13 @@ const openAlbum = (category) => {
           <span class="icon-tile tw-h-10 tw-w-10 tw-text-lg">
             <i class="bi bi-palette" aria-hidden="true"></i>
           </span>
-          Design graphique
+          {{ t('design.title') }}
         </h3>
         <p class="tw-mt-3 tw-text-slate-400">
-          Logos, flyers et étiquettes réalisés pour des entreprises et des particuliers.
+          {{ t('design.description') }}
         </p>
       </div>
-      <p class="tw-text-sm tw-text-slate-500">{{ designCount }} visuels</p>
+      <p class="tw-text-sm tw-text-slate-500">{{ t('design.count', { count: designCount }) }}</p>
     </div>
 
     <!-- Mobile : carrousel horizontal ; à partir de 640px : grille de 3 albums -->
@@ -43,7 +50,7 @@ const openAlbum = (category) => {
           type="button"
           class="album tw-group tw-block tw-w-full tw-rounded-2xl tw-text-left"
           :style="{ '--c': category.color }"
-          :aria-label="`Ouvrir l'album ${category.title} (${category.images.length} visuels)`"
+          :aria-label="t('design.openAlbum', { title: category.title, count: category.images.length })"
           @click="openAlbum(category)"
         >
           <span class="tw-relative tw-block tw-aspect-[4/3]" aria-hidden="true">
@@ -68,7 +75,7 @@ const openAlbum = (category) => {
               </span>
               <span class="tw-min-w-0">
                 <span class="tw-block tw-truncate tw-font-display tw-font-semibold tw-text-white">{{ category.title }}</span>
-                <span class="tw-block tw-text-xs tw-text-slate-400">{{ category.images.length }} visuels</span>
+                <span class="tw-block tw-text-xs tw-text-slate-400">{{ t('design.count', { count: category.images.length }) }}</span>
               </span>
             </span>
             <span class="icon-btn tw-h-9 tw-w-9 tw-rounded-lg tw-text-sm group-hover:tw-border-white/25 group-hover:tw-text-white">
