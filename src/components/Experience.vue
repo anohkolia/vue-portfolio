@@ -54,9 +54,20 @@ const typeLabel = (type) => (type === 'project' ? t('experience.typeProject') : 
             </div>
 
             <h3 class="tw-text-xl tw-font-semibold">{{ exp.title }}</h3>
-            <p class="tw-mt-1 tw-flex tw-items-center tw-gap-2 tw-text-sm tw-text-slate-300">
-              <i class="bi bi-building tw-text-cyan-300" aria-hidden="true"></i>
-              {{ exp.company }}
+            <p class="tw-mt-1 tw-flex tw-items-start tw-gap-2 tw-text-sm tw-text-slate-300">
+              <i class="bi bi-building tw-mt-0.5 tw-text-cyan-300" aria-hidden="true"></i>
+              <a
+                v-if="exp.url"
+                :href="exp.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tw-inline-flex tw-flex-wrap tw-items-center tw-gap-1 tw-transition hover:tw-text-emerald-200"
+              >
+                <span>{{ exp.company }}</span>
+                <i class="bi bi-box-arrow-up-right tw-text-[0.6875rem]" aria-hidden="true"></i>
+                <span class="tw-sr-only">({{ t('common.newTab') }})</span>
+              </a>
+              <span v-else>{{ exp.company }}</span>
             </p>
 
             <p v-if="typeof exp.content === 'string'" class="tw-mt-4 tw-text-[0.9375rem] tw-leading-relaxed tw-text-slate-400">

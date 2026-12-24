@@ -43,6 +43,9 @@ export const messages = {
         "Les langages, frameworks et outils que j'utilise pour concevoir des interfaces modernes et des applications web.",
       count: '{count} compétences',
       soft: 'Savoir-être',
+      aiTitle: 'IA en pratique',
+      aiDescription:
+        "Deux usages concrets de l'IA : piloter un agent de code sur un projet en production et produire des vidéos motion design de bout en bout.",
     },
     projects: {
       eyebrow: 'Projets',
@@ -192,6 +195,9 @@ export const messages = {
         'The languages, frameworks and tools I use to design modern interfaces and web applications.',
       count: '{count} skills',
       soft: 'Soft skills',
+      aiTitle: 'AI in practice',
+      aiDescription:
+        'Two hands-on uses of AI: directing a coding agent on a production project and producing motion design videos end to end.',
     },
     projects: {
       eyebrow: 'Projects',
