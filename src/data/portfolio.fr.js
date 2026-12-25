@@ -40,9 +40,30 @@ export const skillCategories = [
       { name: 'HTML5', brand: 'html5', color: '#F06529', desc: 'Structure sémantique' },
       { name: 'CSS3', brand: 'css', color: '#3B9AE1', desc: 'Mise en page & animations' },
       { name: 'JavaScript', brand: 'javascript', color: '#F7DF1E', desc: 'Interactivité' },
+      { name: 'TypeScript strict', brand: 'typescript', color: '#3178C6', desc: 'Typage & robustesse' },
       { name: 'Tailwind CSS', brand: 'tailwindcss', color: '#38BDF8', desc: 'CSS utilitaire' },
-      { name: 'Vue.js', brand: 'vuedotjs', color: '#4FC08D', desc: 'Framework front-end' },
-      { name: 'Nuxt.js', brand: 'nuxt', color: '#00DC82', desc: 'Framework Vue.js' },
+      { name: 'Vue 3', brand: 'vuedotjs', color: '#4FC08D', desc: 'Composition API & SSR' },
+      { name: 'Nuxt 3', brand: 'nuxt', color: '#00DC82', desc: 'Layers, SSR/SPA & Nitro' },
+      //{ name: 'Pinia', brand: 'pinia', color: '#FFD859', desc: "Gestion d'état" },
+      //{ name: 'Vue Router', icon: 'bi bi-signpost-split-fill', color: '#4FC08D', desc: 'Routage & gardes' },
+      //{ name: 'Vite', brand: 'vite', color: '#646CFF', desc: 'Build & développement' },
+      //{ name: 'PrimeVue 4', brand: 'primevue', color: '#10B981', desc: 'Design system & thème' },
+      //{ name: 'Chart.js', brand: 'chartdotjs', color: '#FF6384', desc: 'Data visualisation' },
+      //{ name: 'i18n', icon: 'bi bi-translate', color: '#38BDF8', desc: 'Internationalisation FR/EN' },
+    ],
+  },
+  {
+    title: 'Web & sécurité',
+    icon: 'bi bi-shield-lock-fill',
+    skills: [
+      { name: 'PWA / Service Worker / Workbox', icon: 'bi bi-cloud-arrow-down-fill', color: '#22D3EE', desc: 'Cache hors ligne & synchronisation' },
+      { name: 'IndexedDB', icon: 'bi bi-database-fill', color: '#F59E0B', desc: 'Stockage local & file de synchro' },
+      { name: 'WebSocket (Echo / Reverb)', icon: 'bi bi-broadcast', color: '#34D399', desc: 'Mises à jour temps réel' },
+      { name: 'Web Push (VAPID)', icon: 'bi bi-bell-fill', color: '#60A5FA', desc: 'Notifications push' },
+      //{ name: 'Stripe (Elements / Connect)', brand: 'stripe', color: '#635BFF', desc: 'Paiements & marketplace' },
+      { name: 'JWT / OAuth / TOTP', icon: 'bi bi-shield-lock-fill', color: '#F472B6', desc: 'Auth, refresh & 2FA' },
+      { name: 'CSP & en-têtes', icon: 'bi bi-shield-fill-check', color: '#FB7185', desc: 'Sécurité navigateur' },
+      //{ name: 'RBAC', icon: 'bi bi-person-badge-fill', color: '#A78BFA', desc: '4 rôles & gardes de routes' },
     ],
   },
   {
@@ -57,6 +78,21 @@ export const skillCategories = [
     ],
   },
   {
+    title: 'Qualité & DevOps',
+    icon: 'bi bi-clipboard2-check-fill',
+    skills: [
+      { name: 'Vitest', brand: 'vitest', color: '#729B1B', desc: 'Tests unitaires' },
+      { name: 'Playwright', icon: 'bi bi-window-stack', color: '#2EAD33', desc: 'Tests end-to-end' },
+      { name: 'axe-core', icon: 'bi bi-universal-access-circle', color: '#A78BFA', desc: "Audits d'accessibilité" },
+      { name: 'GitHub Actions', brand: 'githubactions', color: '#2088FF', desc: 'CI/CD & qualité' },
+      //{ name: 'Sentry', brand: 'sentry', color: '#8B5CF6', desc: "Suivi d'erreurs" },
+      { name: 'Cloudflare Workers', brand: 'cloudflareworkers', color: '#F38020', desc: 'Déploiement edge' },
+      { name: 'Wrangler', icon: 'bi bi-terminal-fill', color: '#F59E0B', desc: 'CLI & environnements' },
+      { name: 'npm workspaces', brand: 'npm', color: '#CB3837', desc: 'Monorepo & dépendances' },
+      { name: 'Git (PR, branches)', brand: 'git', color: '#F05032', desc: 'Revue & collaboration' },
+    ],
+  },
+  {
     title: 'Outils & méthodes',
     icon: 'bi bi-tools',
     skills: [
@@ -64,6 +100,26 @@ export const skillCategories = [
       { name: 'GitHub', brand: 'github', color: '#F8FAFC', desc: 'Collaboration' },
       { name: 'GitLab', brand: 'gitlab', color: '#FC6D26', desc: 'CI/CD' },
       { name: 'Trello', brand: 'trello', color: '#3D9BE9', desc: 'Gestion de projet' },
+    ],
+  },
+  {
+    title: 'IA & outils',
+    icon: 'bi bi-cpu-fill',
+    skills: [
+      { name: 'Claude Code', brand: 'claude', color: '#D97757', desc: 'Développement augmenté par IA' },
+      { name: 'HyperFrames', icon: 'bi bi-film', color: '#34D399', desc: 'Motion design HTML → MP4' },
+      { name: 'GSAP', brand: 'greensock', color: '#88CE02', desc: 'Animations & timelines' },
+      { name: 'TTS & musique générative', icon: 'bi bi-soundwave', color: '#A78BFA', desc: 'Voix off, SFX & prompt engineering' },
+    ],
+  },
+  {
+    title: 'Design & graphisme',
+    icon: 'bi bi-palette',
+    skills: [
+      { name: 'Photoshop', icon: 'bi bi-brush-fill', color: '#31A8FF', desc: "Retouche d'images" },
+      { name: 'Illustrator', icon: 'bi bi-vector-pen', color: '#FF9A00', desc: 'Création vectorielle' },
+      { name: 'Canva', icon: 'bi bi-palette-fill', color: '#00C4CC', desc: 'Design rapide' },
+      { name: 'Photopea', brand: 'photopea', color: '#2FB3A3', desc: 'Éditeur en ligne' },
     ],
   },
   {
@@ -79,14 +135,30 @@ export const skillCategories = [
       { name: 'Conduite de véhicule léger (VL)', icon: 'bi bi-car-front-fill', color: '#FB7185', desc: 'En milieu urbain et rural' },
     ],
   },
+]
+
+// Compétences IA valorisées : deux retours d'expérience concrets, affichés dans la section Compétences.
+export const aiHighlights = [
   {
-    title: 'Design & graphisme',
-    icon: 'bi bi-palette',
-    skills: [
-      { name: 'Photoshop', icon: 'bi bi-brush-fill', color: '#31A8FF', desc: "Retouche d'images" },
-      { name: 'Illustrator', icon: 'bi bi-vector-pen', color: '#FF9A00', desc: 'Création vectorielle' },
-      { name: 'Canva', icon: 'bi bi-palette-fill', color: '#00C4CC', desc: 'Design rapide' },
-      { name: 'Photopea', brand: 'photopea', color: '#2FB3A3', desc: 'Éditeur en ligne' },
+    id: 'claude-code',
+    title: 'Développement augmenté par IA (Claude Code)',
+    icon: 'bi bi-robot',
+    color: '#D97757',
+    points: [
+      "Pilotage d'un agent de code sur un projet de ~39k lignes : rédaction de specs/cahiers des charges (plan.md, SPEC.md), découpage en tâches, itérations guidées par les tests.",
+      "Mise en place d'un workflow de skills/agents (revue de code, TDD, Playwright, sécurité Laravel) et d'une boucle spec → implémentation → revue → tests.",
+      'Revue critique du code généré et arbitrages techniques (ex. : CSP en Report-Only avant enforcement, fuseau, cache SWR).',
+    ],
+  },
+  {
+    id: 'media-ai',
+    title: 'IA générative pour la production multimédia',
+    icon: 'bi bi-camera-reels-fill',
+    color: '#A78BFA',
+    points: [
+      '11 projets vidéo HTML/CSS/GSAP rendus en MP4 avec HyperFrames, storyboards et directions artistiques rédigés en amont.',
+      'Voix off TTS (Kokoro), musique et SFX (HeyGen), calage au beat, contrôle qualité frame par frame, normes audio (LUFS), zones sûres TikTok/Reels.',
+      'Compétences : motion design programmatique, prompt engineering multimodal, direction artistique, storytelling produit — un vrai différenciateur pour une équipe front/marketing.',
     ],
   },
 ]
@@ -101,6 +173,17 @@ export const softSkills = [
 
 // `image` (optionnel) : capture d'écran du projet, ex. import typekeyShot from '@/assets/projects/typekey.png?w=1200&format=webp'
 export const projectsWeb = [
+  {
+    id: 'billetland',
+    title: 'Billetland',
+    description:
+      "Plateforme de billetterie événementielle en production : achat, revente et gestion d'événements pour le grand public et les organisateurs.",
+    technologies: ['Vue 3', 'Nuxt 3', 'TypeScript', 'Pinia', 'PrimeVue 4', 'Tailwind CSS', 'Stripe', 'Cloudflare Workers'],
+    url: 'https://www.billetland.events',
+    color: '#00DC82',
+    icon: 'bi bi-ticket-perforated-fill',
+    features: ['Billetterie en ligne et paiement sécurisé', 'Portail organisateur et back-office', 'PWA hors ligne et notifications push'],
+  },
   {
     id: 'typekey',
     title: 'TypeKey',
@@ -126,6 +209,25 @@ export const projectsWeb = [
 ]
 
 export const experiences = [
+  {
+    id: 6,
+    title: 'Billetland — Plateforme de billetterie événementielle en production',
+    company: 'Projet personnel · billetland.events',
+    url: 'https://billetland.events',
+    content: [
+      'Architecture : conçu 2 applications Nuxt 3 (site public SSR/SWR et portail organisateur avec back-office) partageant un socle commun via un Nuxt Layer — ~39 000 lignes de TS/Vue, 169 composants, 30+ composables.',
+      "UI & accessibilité : design system sur mesure (thème PrimeVue forké, tokens HSL, dark mode), responsive mobile-first, i18n FR/EN, accessibilité vérifiée (ARIA, navigation clavier, prefers-reduced-motion, audits axe-core).",
+      'Sécurité & authentification : JWT access en mémoire + refresh token en cookie httpOnly via proxy Nitro (refresh silencieux mutualisé sur 401), OAuth Google, 2FA TOTP, RBAC 4 rôles avec gardes de routes.',
+      'PWA & mode hors ligne : service worker Workbox avec stratégies de cache par ressource, scan de QR codes sans réseau sur IndexedDB (empreintes SHA-256, file de synchronisation différée), notifications Web Push (VAPID).',
+      'Temps réel & paiement : mises à jour du dashboard en direct via Laravel Echo/Reverb (sans polling) ; intégration Stripe (Elements/Connect) et mobile money.',
+      'Qualité : CI GitHub Actions (Vitest, typecheck vue-tsc, builds de production), 36 specs Playwright (~100 tests) couvrant achat, revente et back-office, suivi d’erreurs Sentry.',
+      'Performance & SEO : cache SWR, sitemap dynamique, robots/canonical, images AVIF/WebP, polices auto-hébergées, déploiement Cloudflare Workers avec en-têtes de sécurité (HSTS, CSP en déploiement progressif).',
+      'IA & motion design : développement assisté par IA (Claude Code : specs, découpage, revue critique, validation par tests) et production de 11 projets vidéo motion design codés en HTML/GSAP → MP4 (voix off TTS, musique/SFX IA).',
+    ],
+    technologies: ['Vue 3', 'Nuxt 3', 'TypeScript strict', 'Pinia', 'PrimeVue 4', 'Tailwind CSS', 'Vitest', 'Playwright', 'Cloudflare Workers'],
+    date: "2026 — aujourd'hui",
+    type: 'project',
+  },
   {
     id: 1,
     title: 'Opérateur réception',
