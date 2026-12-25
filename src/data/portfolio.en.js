@@ -173,6 +173,17 @@ export const softSkills = [
 // `image` (optional): project screenshot, e.g. import typekeyShot from '@/assets/projects/typekey.png?w=1200&format=webp'
 export const projectsWeb = [
   {
+    id: 'billetland',
+    title: 'Billetland',
+    description:
+      'Event ticketing platform in production: purchasing, resale and event management for attendees and organizers.',
+    technologies: ['Vue 3', 'Nuxt 3', 'TypeScript', 'Pinia', 'PrimeVue 4', 'Tailwind CSS', 'Stripe', 'Cloudflare Workers'],
+    url: 'https://www.billetland.events',
+    color: '#00DC82',
+    icon: 'bi bi-ticket-perforated-fill',
+    features: ['Online ticketing and secure payment', 'Organizer portal and back office', 'Offline PWA and push notifications'],
+  },
+  {
     id: 'typekey',
     title: 'TypeKey',
     description:
